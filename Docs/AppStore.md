@@ -4,9 +4,33 @@
 
 ## 初回の準備
 
-1. MacにiOS 27以降のSDKを含むXcodeを用意し、XcodeのSettings → AccountsでApple Developer Programのチームにサインインします。複数のXcodeがある場合は `DEVELOPER_DIR` で使用するXcodeの `Contents/Developer` を指定できます。
-2. 製品ターゲットのSigning & CapabilitiesでTeamを選びます。プロジェクトにTeamを保存しない場合は、`archive` を実行するときに `TEAM_ID` 環境変数でチームIDを指定します。Xcodeは署名用の証明書とプロビジョニングプロファイルを取得できる必要があります。
-3. チームにBundle ID `com.shuichirohayafuji.PhotoWalkChoice` を登録し、App Store Connectで同じBundle IDのiOSアプリのレコードを作成します。アップロードにはDeveloper、App Manager、Admin、Account Holderのいずれかのロールが必要です。[Appleのアップロード手順](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
+MacにiOS 27以降のSDKを含むXcodeとPython 3.9以降を用意します。配信CLIはPython標準ライブラリからXcodeを呼び出します。複数のXcodeがある場合は `DEVELOPER_DIR` で使用するXcodeの `Contents/Developer` を指定できます。
+
+### 署名チームを設定する
+
+1. 配信に使うApple AccountでApple Developerの **Account → Membership details** を開きます。複数のチームに所属している場合は、今回のApp Store Connectのアプリを所有するチームに切り替え、チーム名と10文字の **Team ID** を控えます。[AppleのTeam ID確認手順](https://developer.apple.com/help/glossary/team-id/)
+2. Xcodeの **Settings → Accounts（Apple Accounts）** を開き、Apple Accountを追加します。サインイン後、アカウントを選び、先ほどのApple Developer Programのチーム名が表示されることを確認します。無料のPersonal TeamはApp Store配信には使えません。[Appleのアカウントと署名の案内](https://developer.apple.com/documentation/xcode/sharing-your-teams-signing-certificates)
+3. `PhotoWalkChoice.xcodeproj` を開き、左のProject navigatorで青いプロジェクトを選びます。中央の **TARGETS → PhotoWalkChoice → Signing & Capabilities** を開き、**Release**（または **All**）で **Automatically manage signing** をオンにします。
+4. **Team** で手順1のチーム名を選び、**Bundle Identifier** が `com.shuichirohayafuji.PhotoWalkChoice` であることを確認します。Xcodeがこの選択をプロジェクトに保存します。次のコマンドで実機向けReleaseの設定を読み出せます。`DEVELOPMENT_TEAM` が控えたTeam ID、`CODE_SIGN_STYLE` が `Automatic` なら設定完了です。
+
+```sh
+xcodebuild -project PhotoWalkChoice.xcodeproj -scheme PhotoWalkChoice \
+  -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+  -derivedDataPath .sim-check/signing-settings -showBuildSettings | \
+  grep -E '^[[:space:]]+(DEVELOPMENT_TEAM|CODE_SIGN_STYLE|PRODUCT_BUNDLE_IDENTIFIER) ='
+```
+
+**プロジェクトにTeamを保存しない場合**は、手順1・2を済ませ、`archive` の実行時にチームを指定します。次の `ABCDEFGHIJ` を自分のTeam IDに置き換えてください。この指定は今回のアーカイブにだけ適用されます。`validate` と `upload` は作成済みのアーカイブを使います。
+
+```sh
+TEAM_ID=ABCDEFGHIJ Scripts/app-store archive 1
+```
+
+Teamが候補に出ないときは、Xcodeに追加したApple Accountとチームへの招待・参加状況を確認してください。チームを選べてもプロファイル作成の権限エラーが出る場合は、チーム管理者に対象のBundle IDとCertificates, Identifiers & Profilesへのアクセスを確認します。[Appleの自動署名の権限](https://developer.apple.com/help/account/access/automatic-signing-controls)
+
+### App Store Connectにアプリを登録する
+
+チームにBundle ID `com.shuichirohayafuji.PhotoWalkChoice` を登録し、App Store Connectで同じBundle IDのiOSアプリのレコードを作成します。アップロードにはDeveloper、App Manager、Admin、Account Holderのいずれかのロールが必要です。[Appleのアップロード手順](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
 
 ## 配信するたびに
 

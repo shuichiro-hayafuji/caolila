@@ -27,6 +27,7 @@ while [[ $# -gt 0 ]]; do
     esac
     shift
 done
+if [[ ${FAIL_ARCHIVE:-0} == 1 ]]; then exit 65; fi
 if [[ -n ${options:-} ]]; then
     cp "$options" last-options.plist
     exit 0
@@ -61,4 +62,10 @@ info=.release/2/PhotoWalkChoice.xcarchive/Products/Applications/PhotoWalkChoice.
 plutil -replace CFBundleIdentifier -string com.example.wrong "$info"
 expect_failure Scripts/app-store upload 2
 [[ $(wc -l < calls) -eq 3 ]]
+# With no override, Xcode should use the team configured in the production target.
+unset TEAM_ID
+FAIL_ARCHIVE=1 expect_failure Scripts/app-store archive 3
+[[ ! -e .release/3/archiving && ! -e .release/3/PhotoWalkChoice.xcarchive ]]
+Scripts/app-store archive 3
+if tail -1 calls | grep -q DEVELOPMENT_TEAM; then exit 1; fi
 echo "App Store CLI checks passed"
