@@ -1,0 +1,726 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1E8E76DA5F8D6445C9861942 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EDA45F31F39619AB90D347 /* ComparisonView.swift */; };
+		232F2CB4BB9CF4619157DE69 /* OnDevicePhotoComparator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */; };
+		2A1293775B2853E67A9F98EF /* ComparisonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */; };
+		3353A5B610F02BD46A218E6C /* PhotoSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoSlot.swift */; };
+		5A83057065D11345486D0C61 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6ADC78E26EED34C252B20AC6 /* Foundation.framework */; };
+		8336C0E9669287888F0B1914 /* PhotoSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoSlot.swift */; };
+		83E637500996D1259708BBDB /* ComparisonResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */; };
+		84B1B7D35ADBE58014EACF1E /* ComparisonUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3DD001FF838B1DC90B66C0 /* ComparisonUITests.swift */; };
+		9591DB0A2621043FB7B99434 /* PhotoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A349B49330CDD3DB383F8053 /* PhotoCard.swift */; };
+		997B4DCAB151195329A1EA58 /* PhotoComparing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4195BC30233F394B2540F560 /* PhotoComparing.swift */; };
+		9E81EA8790CAD25567D40438 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EDA45F31F39619AB90D347 /* ComparisonView.swift */; };
+		B52C2327087E433C939C7F86 /* ComparisonResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */; };
+		C99F886BEE1CA80081BB5D78 /* SimulatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F38B72BD791412497A05E74 /* SimulatorApp.swift */; };
+		CA5CFD16F5EA35909F4DA3E7 /* PhotoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A349B49330CDD3DB383F8053 /* PhotoCard.swift */; };
+		F298AA83FA611D5FA4C68471 /* ComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D94339B9A120422B08D20F5 /* ComparisonTests.swift */; };
+		F5753EF096A403DDAEB9982D /* ComparisonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */; };
+		FA519B530A4C8C1C023F21ED /* PhotoWalkChoiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */; };
+		FD5C622C1F14242ACE498CA8 /* PhotoComparing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4195BC30233F394B2540F560 /* PhotoComparing.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		06142FF718F7CD354CA51003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 53AD703B1E6B7945DAE2B942 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F23DEF0631FA6688AA83979D;
+			remoteInfo = PhotoWalkSimulator;
+		};
+		21BC5F87ED1AF1587B8FC655 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 53AD703B1E6B7945DAE2B942 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B8CC9DB825CAD77A2CF57EB3;
+			remoteInfo = PhotoWalkChoice;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		25EDA45F31F39619AB90D347 /* ComparisonView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonView.swift; sourceTree = "<group>"; };
+		26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonResult.swift; sourceTree = "<group>"; };
+		40C016DC5A96512D4411DF01 /* PhotoWalkChoiceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoWalkChoiceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4195BC30233F394B2540F560 /* PhotoComparing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoComparing.swift; sourceTree = "<group>"; };
+		450B164C7CC3D8C7F9C4A23B /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
+		4D94339B9A120422B08D20F5 /* ComparisonTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonTests.swift; sourceTree = "<group>"; };
+		50A71429E9CCA06B9DF42DBA /* PhotoWalkSimulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoWalkSimulator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6ADC78E26EED34C252B20AC6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnDevicePhotoComparator.swift; sourceTree = "<group>"; };
+		8F38B72BD791412497A05E74 /* SimulatorApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimulatorApp.swift; sourceTree = "<group>"; };
+		A349B49330CDD3DB383F8053 /* PhotoCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoCard.swift; sourceTree = "<group>"; };
+		AB3DD001FF838B1DC90B66C0 /* ComparisonUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonUITests.swift; sourceTree = "<group>"; };
+		BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonModel.swift; sourceTree = "<group>"; };
+		C929E32CA2538636FD6F196A /* PhotoSlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoSlot.swift; sourceTree = "<group>"; };
+		D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoWalkChoiceApp.swift; sourceTree = "<group>"; };
+		D9E52713DF229EC662D16D07 /* PhotoWalkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoWalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E39CFDA781AE6211B6567C90 /* PhotoWalkChoice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoWalkChoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F1F6CF94CB2234E630D8891A /* Policies.md */ = {isa = PBXFileReference; includeInIndex = 1; path = Policies.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		14D6C766081EDACC074F1EFB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E7AB8E685F4B14523D74707 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A83057065D11345486D0C61 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		36E62CEBA89C775389471694 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		52C5EFA85D048D3D68491B89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F5C9B6A3A52BF2E0B36B460 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				4D94339B9A120422B08D20F5 /* ComparisonTests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		20D8E326663A179AE2E3BE17 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E39CFDA781AE6211B6567C90 /* PhotoWalkChoice.app */,
+				40C016DC5A96512D4411DF01 /* PhotoWalkChoiceTests.xctest */,
+				50A71429E9CCA06B9DF42DBA /* PhotoWalkSimulator.app */,
+				D9E52713DF229EC662D16D07 /* PhotoWalkUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		477CDFE5166C5DFFBDF5E9A0 /* SimulatorChecks */ = {
+			isa = PBXGroup;
+			children = (
+				8F38B72BD791412497A05E74 /* SimulatorApp.swift */,
+			);
+			name = SimulatorChecks;
+			path = SimulatorChecks;
+			sourceTree = "<group>";
+		};
+		5514E907172DC162E990DE8A /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				AB3DD001FF838B1DC90B66C0 /* ComparisonUITests.swift */,
+			);
+			name = UITests;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		7CE02F3C47B21866DA8CF2DD /* Docs */ = {
+			isa = PBXGroup;
+			children = (
+				F1F6CF94CB2234E630D8891A /* Policies.md */,
+			);
+			name = Docs;
+			path = Docs;
+			sourceTree = "<group>";
+		};
+		A60B107E808D13F66DC00B8F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EEDAF597756D80D2727A1F1A /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C2117E63DA14634452B41E0D = {
+			isa = PBXGroup;
+			children = (
+				20D8E326663A179AE2E3BE17 /* Products */,
+				A60B107E808D13F66DC00B8F /* Frameworks */,
+				EE5101A5CF9DC3BA0D85F788 /* App */,
+				450B164C7CC3D8C7F9C4A23B /* README.md */,
+				7CE02F3C47B21866DA8CF2DD /* Docs */,
+				0F5C9B6A3A52BF2E0B36B460 /* Tests */,
+				477CDFE5166C5DFFBDF5E9A0 /* SimulatorChecks */,
+				5514E907172DC162E990DE8A /* UITests */,
+			);
+			sourceTree = "<group>";
+		};
+		EE5101A5CF9DC3BA0D85F788 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */,
+				26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */,
+				25EDA45F31F39619AB90D347 /* ComparisonView.swift */,
+				C929E32CA2538636FD6F196A /* PhotoSlot.swift */,
+				D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */,
+				A349B49330CDD3DB383F8053 /* PhotoCard.swift */,
+				BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */,
+				4195BC30233F394B2540F560 /* PhotoComparing.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		EEDAF597756D80D2727A1F1A /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				6ADC78E26EED34C252B20AC6 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A75E16DDB748CC2E87742326 /* PhotoWalkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 139104C5ED972BAAD0F05A4F /* Build configuration list for PBXNativeTarget "PhotoWalkUITests" */;
+			buildPhases = (
+				4D2520799875CB8CA4262898 /* Sources */,
+				14D6C766081EDACC074F1EFB /* Frameworks */,
+				B36DDE21C337EA050E492CBF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FE6DC52AECB5DCB41A2C2E90 /* PBXTargetDependency */,
+			);
+			name = PhotoWalkUITests;
+			productName = PhotoWalkUITests;
+			productReference = D9E52713DF229EC662D16D07 /* PhotoWalkUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		AA437C53F09061A0FC6BBE9F /* PhotoWalkChoiceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9CEDFA35E8CC4711D5434088 /* Build configuration list for PBXNativeTarget "PhotoWalkChoiceTests" */;
+			buildPhases = (
+				E4B9A36D28AF472A6AE5876C /* Sources */,
+				36E62CEBA89C775389471694 /* Frameworks */,
+				3D918589E06011AE67C5537A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E6D432C75579CA4C96F1A20E /* PBXTargetDependency */,
+			);
+			name = PhotoWalkChoiceTests;
+			productName = PhotoWalkChoiceTests;
+			productReference = 40C016DC5A96512D4411DF01 /* PhotoWalkChoiceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B8CC9DB825CAD77A2CF57EB3 /* PhotoWalkChoice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67C0EB4A426805565612ED5D /* Build configuration list for PBXNativeTarget "PhotoWalkChoice" */;
+			buildPhases = (
+				A7FDA532B92A8F99C1E19CB8 /* Sources */,
+				1E7AB8E685F4B14523D74707 /* Frameworks */,
+				F75E97BA40978C5C66188974 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhotoWalkChoice;
+			productName = PhotoWalkChoice;
+			productReference = E39CFDA781AE6211B6567C90 /* PhotoWalkChoice.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F23DEF0631FA6688AA83979D /* PhotoWalkSimulator */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 43B6515DB63DC833291E6ABA /* Build configuration list for PBXNativeTarget "PhotoWalkSimulator" */;
+			buildPhases = (
+				41A89A6E322F9CB3E164D306 /* Sources */,
+				52C5EFA85D048D3D68491B89 /* Frameworks */,
+				BF6A9DF262DAA2D967EFF43B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhotoWalkSimulator;
+			productName = PhotoWalkSimulator;
+			productReference = 50A71429E9CCA06B9DF42DBA /* PhotoWalkSimulator.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		53AD703B1E6B7945DAE2B942 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = B814F335C7E08D7890BC6552 /* Build configuration list for PBXProject "PhotoWalkChoice" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = ja;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ja,
+				Base,
+			);
+			mainGroup = C2117E63DA14634452B41E0D;
+			productRefGroup = 20D8E326663A179AE2E3BE17 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B8CC9DB825CAD77A2CF57EB3 /* PhotoWalkChoice */,
+				AA437C53F09061A0FC6BBE9F /* PhotoWalkChoiceTests */,
+				F23DEF0631FA6688AA83979D /* PhotoWalkSimulator */,
+				A75E16DDB748CC2E87742326 /* PhotoWalkUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3D918589E06011AE67C5537A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B36DDE21C337EA050E492CBF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BF6A9DF262DAA2D967EFF43B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F75E97BA40978C5C66188974 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		41A89A6E322F9CB3E164D306 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				83E637500996D1259708BBDB /* ComparisonResult.swift in Sources */,
+				9E81EA8790CAD25567D40438 /* ComparisonView.swift in Sources */,
+				8336C0E9669287888F0B1914 /* PhotoSlot.swift in Sources */,
+				CA5CFD16F5EA35909F4DA3E7 /* PhotoCard.swift in Sources */,
+				F5753EF096A403DDAEB9982D /* ComparisonModel.swift in Sources */,
+				C99F886BEE1CA80081BB5D78 /* SimulatorApp.swift in Sources */,
+				997B4DCAB151195329A1EA58 /* PhotoComparing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D2520799875CB8CA4262898 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				84B1B7D35ADBE58014EACF1E /* ComparisonUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A7FDA532B92A8F99C1E19CB8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				232F2CB4BB9CF4619157DE69 /* OnDevicePhotoComparator.swift in Sources */,
+				B52C2327087E433C939C7F86 /* ComparisonResult.swift in Sources */,
+				1E8E76DA5F8D6445C9861942 /* ComparisonView.swift in Sources */,
+				3353A5B610F02BD46A218E6C /* PhotoSlot.swift in Sources */,
+				FA519B530A4C8C1C023F21ED /* PhotoWalkChoiceApp.swift in Sources */,
+				9591DB0A2621043FB7B99434 /* PhotoCard.swift in Sources */,
+				2A1293775B2853E67A9F98EF /* ComparisonModel.swift in Sources */,
+				FD5C622C1F14242ACE498CA8 /* PhotoComparing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4B9A36D28AF472A6AE5876C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F298AA83FA611D5FA4C68471 /* ComparisonTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E6D432C75579CA4C96F1A20E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PhotoWalkChoice;
+			target = B8CC9DB825CAD77A2CF57EB3 /* PhotoWalkChoice */;
+			targetProxy = 21BC5F87ED1AF1587B8FC655 /* PBXContainerItemProxy */;
+		};
+		FE6DC52AECB5DCB41A2C2E90 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = PhotoWalkSimulator;
+			target = F23DEF0631FA6688AA83979D /* PhotoWalkSimulator */;
+			targetProxy = 06142FF718F7CD354CA51003 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		014B45EBF6E53BCD034FE65E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		32207C53F9503A868550EBBC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3E9108893640979328C9E676 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkChoiceTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhotoWalkChoice.app/PhotoWalkChoice";
+			};
+			name = Debug;
+		};
+		4736019113BF70A181FE16E4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "写真散歩・操作確認";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkSimulator;
+				SDKROOT = iphonesimulator;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4FD480C436A61D9A304D5F6A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "写真散歩の二択";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkChoice;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		523027820BF2D6358680F894 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkUITests;
+				SDKROOT = iphonesimulator;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PhotoWalkSimulator;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		897984396D5974507CCD6468 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkChoiceTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhotoWalkChoice.app/PhotoWalkChoice";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8E65BE08673E8E2601772D2F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "写真散歩の二択";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkChoice;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C6F3792CB3AD3C13C9237F6F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkUITests;
+				SDKROOT = iphonesimulator;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PhotoWalkSimulator;
+			};
+			name = Debug;
+		};
+		F21C71F2F50C8548315D9493 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "写真散歩・操作確認";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shuichirohayafuji.PhotoWalkSimulator;
+				SDKROOT = iphonesimulator;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = iphonesimulator;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		139104C5ED972BAAD0F05A4F /* Build configuration list for PBXNativeTarget "PhotoWalkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				523027820BF2D6358680F894 /* Release */,
+				C6F3792CB3AD3C13C9237F6F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		43B6515DB63DC833291E6ABA /* Build configuration list for PBXNativeTarget "PhotoWalkSimulator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4736019113BF70A181FE16E4 /* Release */,
+				F21C71F2F50C8548315D9493 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		67C0EB4A426805565612ED5D /* Build configuration list for PBXNativeTarget "PhotoWalkChoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FD480C436A61D9A304D5F6A /* Release */,
+				8E65BE08673E8E2601772D2F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9CEDFA35E8CC4711D5434088 /* Build configuration list for PBXNativeTarget "PhotoWalkChoiceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				897984396D5974507CCD6468 /* Release */,
+				3E9108893640979328C9E676 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B814F335C7E08D7890BC6552 /* Build configuration list for PBXProject "PhotoWalkChoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				014B45EBF6E53BCD034FE65E /* Debug */,
+				32207C53F9503A868550EBBC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 53AD703B1E6B7945DAE2B942 /* Project object */;
+}
