@@ -2,11 +2,11 @@ import SwiftUI
 
 @main
 struct PhotoWalkChoiceApp: App {
-    @State private var model = ComparisonModel(comparator: OnDevicePhotoComparator())
+    @State private var store = ComparisonStore(comparator: OnDevicePhotoComparator(), loadPhoto: PhotoLoader.load)
 
     var body: some Scene {
         WindowGroup {
-            ComparisonView(model: model)
+            ComparisonView(store: store)
         }
     }
 }

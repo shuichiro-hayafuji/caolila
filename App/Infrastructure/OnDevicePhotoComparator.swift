@@ -26,7 +26,7 @@ struct OnDevicePhotoComparator: PhotoComparing {
             """)
         do {
             let response = try await session.respond(
-                generating: ComparisonResult.self,
+                generating: GeneratedComparison.self,
                 options: GenerationOptions(samplingMode: .greedy)
             ) {
                 "撮影者の意図：\(intent)"
@@ -35,7 +35,7 @@ struct OnDevicePhotoComparator: PhotoComparing {
                 "写真B"
                 Attachment(b).label("B")
             }
-            return response.content
+            return ComparisonResult(reason: response.content.reason, selected: response.content.selected == .A ? .A : .B)
         } catch LanguageModelError.contextSizeExceeded(_) {
             throw ComparisonFailure.inputTooLarge
         } catch LanguageModelError.refusal(_), LanguageModelError.guardrailViolation(_) {
@@ -44,4 +44,19 @@ struct OnDevicePhotoComparator: PhotoComparing {
             throw ComparisonFailure.rateLimited
         }
     }
+}
+
+@Generable
+private enum GeneratedLabel {
+    case A
+    case B
+}
+
+@Generable
+private struct GeneratedComparison {
+    @Guide(description: "見える違いと撮影意図の関係を日本語で1〜2文。見分けられないときはその旨を書く。")
+    var reason: String
+
+    @Guide(description: "この理由に基づいて選んだ写真のラベル")
+    var selected: GeneratedLabel
 }

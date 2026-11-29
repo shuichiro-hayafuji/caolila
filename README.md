@@ -4,19 +4,9 @@
 
 ## アーキテクチャ
 
-製品版は1画面のiPhoneアプリです。操作確認用ターゲットは同じ画面と画面モデルを共有し、比較サービスを差し替えます。SwiftUIとObservationで画面を更新し、入力と実行状態を画面モデルが管理します。Foundation Modelsの呼び出しは比較サービスにまとめています。
+画面は [Screens/Comparison](App/Screens/Comparison)、画像読み込みと端末内AIは [Infrastructure](App/Infrastructure)、共通の比較契約と結果型は [Core](App/Core) に置いています。
 
-| 責務 | 実装 | 変更する場面 |
-| --- | --- | --- |
-| 起動と依存の組み立て | [PhotoWalkChoiceApp](App/PhotoWalkChoiceApp.swift) | 端末内の比較サービスを画面モデルに渡す。モデルの寿命はSwiftUIの `@State` が管理する |
-| 画面と操作 | [ComparisonView](App/ComparisonView.swift)、[PhotoCard](App/PhotoCard.swift) | 写真枠・入力欄・選択マークの配置、フォーカス、アクセシビリティを変える |
-| 比較の状態 | [ComparisonModel](App/ComparisonModel.swift) | 比較ボタンの有効条件、二重実行の防止、入力変更後の結果消去、エラー表示を変える |
-| 写真1枠の状態 | [PhotoSlot](App/PhotoSlot.swift) | 写真の読み込み、向きの補正、差し替え、再試行を変える |
-| 端末内での判定 | [PhotoComparing](App/PhotoComparing.swift)、[OnDevicePhotoComparator](App/OnDevicePhotoComparator.swift)、[ComparisonResult](App/ComparisonResult.swift) | モデルの利用可否、指示文、添付ラベル、生成結果の型を変える |
-
-写真を選ぶと、画面モデルが対応するA・Bの枠に読み込みを依頼します。各枠は表示と推論に同じ画像を使います。「比べる」を押すと、画面モデルはその時点の2枚と撮影意図を `PhotoComparing` に渡します。サービスが返した選択と理由を画面モデルに反映すると、SwiftUIが表示を更新します。
-
-比較の状態は待機・比較中・成功・失敗のいずれかです。写真や意図を変更すると待機に戻ります。「AとBを入れ替える」では読み込み済みの2枠を交換し、前の結果を消して撮影意図を引き継ぎます。各写真の読み込み状態は独立しているため、片方の失敗だけを再試行できます。
+SwiftUIの画面は操作を `ComparisonIntent` として送り、`ComparisonStore` が更新した `ComparisonState` を表示します。製品版とシミュレータ版はこの画面とStoreを共有し、起動時に比較サービスを差し替えます。[各ディレクトリの責務と状態遷移](Docs/Architecture.md)
 
 ## 実行
 

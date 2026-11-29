@@ -9,12 +9,14 @@
 /* Begin PBXBuildFile section */
 		1E8E76DA5F8D6445C9861942 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EDA45F31F39619AB90D347 /* ComparisonView.swift */; };
 		232F2CB4BB9CF4619157DE69 /* OnDevicePhotoComparator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */; };
-		2A1293775B2853E67A9F98EF /* ComparisonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */; };
-		3353A5B610F02BD46A218E6C /* PhotoSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoSlot.swift */; };
+		2A1293775B2853E67A9F98EF /* ComparisonStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */; };
+		3353A5B610F02BD46A218E6C /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoLoader.swift */; };
 		5A83057065D11345486D0C61 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6ADC78E26EED34C252B20AC6 /* Foundation.framework */; };
-		8336C0E9669287888F0B1914 /* PhotoSlot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoSlot.swift */; };
+		6D6C8C1BDE95A094B0500DFB /* ComparisonState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1848A0A3F12E2ED2E8408122 /* ComparisonState.swift */; };
+		8336C0E9669287888F0B1914 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoLoader.swift */; };
 		83E637500996D1259708BBDB /* ComparisonResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */; };
 		84B1B7D35ADBE58014EACF1E /* ComparisonUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3DD001FF838B1DC90B66C0 /* ComparisonUITests.swift */; };
+		92CB504E7C0F025A5ABDCEE0 /* ComparisonState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1848A0A3F12E2ED2E8408122 /* ComparisonState.swift */; };
 		9591DB0A2621043FB7B99434 /* PhotoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A349B49330CDD3DB383F8053 /* PhotoCard.swift */; };
 		997B4DCAB151195329A1EA58 /* PhotoComparing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4195BC30233F394B2540F560 /* PhotoComparing.swift */; };
 		9E81EA8790CAD25567D40438 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EDA45F31F39619AB90D347 /* ComparisonView.swift */; };
@@ -22,7 +24,7 @@
 		C99F886BEE1CA80081BB5D78 /* SimulatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F38B72BD791412497A05E74 /* SimulatorApp.swift */; };
 		CA5CFD16F5EA35909F4DA3E7 /* PhotoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A349B49330CDD3DB383F8053 /* PhotoCard.swift */; };
 		F298AA83FA611D5FA4C68471 /* ComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D94339B9A120422B08D20F5 /* ComparisonTests.swift */; };
-		F5753EF096A403DDAEB9982D /* ComparisonModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */; };
+		F5753EF096A403DDAEB9982D /* ComparisonStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */; };
 		FA519B530A4C8C1C023F21ED /* PhotoWalkChoiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */; };
 		FD5C622C1F14242ACE498CA8 /* PhotoComparing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4195BC30233F394B2540F560 /* PhotoComparing.swift */; };
 /* End PBXBuildFile section */
@@ -45,6 +47,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1848A0A3F12E2ED2E8408122 /* ComparisonState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonState.swift; sourceTree = "<group>"; };
 		25EDA45F31F39619AB90D347 /* ComparisonView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonView.swift; sourceTree = "<group>"; };
 		26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonResult.swift; sourceTree = "<group>"; };
 		40C016DC5A96512D4411DF01 /* PhotoWalkChoiceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoWalkChoiceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -53,12 +56,13 @@
 		4D94339B9A120422B08D20F5 /* ComparisonTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonTests.swift; sourceTree = "<group>"; };
 		50A71429E9CCA06B9DF42DBA /* PhotoWalkSimulator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoWalkSimulator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6ADC78E26EED34C252B20AC6 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		6E58E3F54AB6191BF80BE44B /* Architecture.md */ = {isa = PBXFileReference; includeInIndex = 1; path = Architecture.md; sourceTree = "<group>"; };
 		77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnDevicePhotoComparator.swift; sourceTree = "<group>"; };
 		8F38B72BD791412497A05E74 /* SimulatorApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimulatorApp.swift; sourceTree = "<group>"; };
 		A349B49330CDD3DB383F8053 /* PhotoCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoCard.swift; sourceTree = "<group>"; };
 		AB3DD001FF838B1DC90B66C0 /* ComparisonUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonUITests.swift; sourceTree = "<group>"; };
-		BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonModel.swift; sourceTree = "<group>"; };
-		C929E32CA2538636FD6F196A /* PhotoSlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoSlot.swift; sourceTree = "<group>"; };
+		BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonStore.swift; sourceTree = "<group>"; };
+		C929E32CA2538636FD6F196A /* PhotoLoader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoLoader.swift; sourceTree = "<group>"; };
 		D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoWalkChoiceApp.swift; sourceTree = "<group>"; };
 		D9E52713DF229EC662D16D07 /* PhotoWalkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoWalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E39CFDA781AE6211B6567C90 /* PhotoWalkChoice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoWalkChoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -107,6 +111,16 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		1E38BEE764B6315744A06BF3 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */,
+				4195BC30233F394B2540F560 /* PhotoComparing.swift */,
+			);
+			name = Core;
+			path = Core;
+			sourceTree = "<group>";
+		};
 		20D8E326663A179AE2E3BE17 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -118,6 +132,16 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		3A5A28D9C7E15487B43DC107 /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
+				C929E32CA2538636FD6F196A /* PhotoLoader.swift */,
+				77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */,
+			);
+			name = Infrastructure;
+			path = Infrastructure;
+			sourceTree = "<group>";
+		};
 		477CDFE5166C5DFFBDF5E9A0 /* SimulatorChecks */ = {
 			isa = PBXGroup;
 			children = (
@@ -125,6 +149,15 @@
 			);
 			name = SimulatorChecks;
 			path = SimulatorChecks;
+			sourceTree = "<group>";
+		};
+		4C1070834F9352D1F13DE22F /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				5AA8A95C5A58C02BC395F40B /* Comparison */,
+			);
+			name = Screens;
+			path = Screens;
 			sourceTree = "<group>";
 		};
 		5514E907172DC162E990DE8A /* UITests */ = {
@@ -136,10 +169,23 @@
 			path = UITests;
 			sourceTree = "<group>";
 		};
+		5AA8A95C5A58C02BC395F40B /* Comparison */ = {
+			isa = PBXGroup;
+			children = (
+				BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */,
+				25EDA45F31F39619AB90D347 /* ComparisonView.swift */,
+				A349B49330CDD3DB383F8053 /* PhotoCard.swift */,
+				1848A0A3F12E2ED2E8408122 /* ComparisonState.swift */,
+			);
+			name = Comparison;
+			path = Comparison;
+			sourceTree = "<group>";
+		};
 		7CE02F3C47B21866DA8CF2DD /* Docs */ = {
 			isa = PBXGroup;
 			children = (
 				F1F6CF94CB2234E630D8891A /* Policies.md */,
+				6E58E3F54AB6191BF80BE44B /* Architecture.md */,
 			);
 			name = Docs;
 			path = Docs;
@@ -170,14 +216,10 @@
 		EE5101A5CF9DC3BA0D85F788 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */,
-				26FF4CCFD381AC0D89D141B7 /* ComparisonResult.swift */,
-				25EDA45F31F39619AB90D347 /* ComparisonView.swift */,
-				C929E32CA2538636FD6F196A /* PhotoSlot.swift */,
 				D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */,
-				A349B49330CDD3DB383F8053 /* PhotoCard.swift */,
-				BE79DCD62D3BA4E878F31D41 /* ComparisonModel.swift */,
-				4195BC30233F394B2540F560 /* PhotoComparing.swift */,
+				1E38BEE764B6315744A06BF3 /* Core */,
+				4C1070834F9352D1F13DE22F /* Screens */,
+				3A5A28D9C7E15487B43DC107 /* Infrastructure */,
 			);
 			name = App;
 			path = App;
@@ -332,11 +374,12 @@
 			files = (
 				83E637500996D1259708BBDB /* ComparisonResult.swift in Sources */,
 				9E81EA8790CAD25567D40438 /* ComparisonView.swift in Sources */,
-				8336C0E9669287888F0B1914 /* PhotoSlot.swift in Sources */,
+				8336C0E9669287888F0B1914 /* PhotoLoader.swift in Sources */,
 				CA5CFD16F5EA35909F4DA3E7 /* PhotoCard.swift in Sources */,
-				F5753EF096A403DDAEB9982D /* ComparisonModel.swift in Sources */,
+				F5753EF096A403DDAEB9982D /* ComparisonStore.swift in Sources */,
 				C99F886BEE1CA80081BB5D78 /* SimulatorApp.swift in Sources */,
 				997B4DCAB151195329A1EA58 /* PhotoComparing.swift in Sources */,
+				6D6C8C1BDE95A094B0500DFB /* ComparisonState.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -355,11 +398,12 @@
 				232F2CB4BB9CF4619157DE69 /* OnDevicePhotoComparator.swift in Sources */,
 				B52C2327087E433C939C7F86 /* ComparisonResult.swift in Sources */,
 				1E8E76DA5F8D6445C9861942 /* ComparisonView.swift in Sources */,
-				3353A5B610F02BD46A218E6C /* PhotoSlot.swift in Sources */,
+				3353A5B610F02BD46A218E6C /* PhotoLoader.swift in Sources */,
 				FA519B530A4C8C1C023F21ED /* PhotoWalkChoiceApp.swift in Sources */,
 				9591DB0A2621043FB7B99434 /* PhotoCard.swift in Sources */,
-				2A1293775B2853E67A9F98EF /* ComparisonModel.swift in Sources */,
+				2A1293775B2853E67A9F98EF /* ComparisonStore.swift in Sources */,
 				FD5C622C1F14242ACE498CA8 /* PhotoComparing.swift in Sources */,
+				92CB504E7C0F025A5ABDCEE0 /* ComparisonState.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

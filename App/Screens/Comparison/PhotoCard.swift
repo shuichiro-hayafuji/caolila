@@ -3,13 +3,14 @@ import SwiftUI
 
 struct PhotoCard: View {
     let label: PhotoLabel
-    let slot: PhotoSlot
+    let slot: PhotoSlotState
     let selected: Bool
     let onSelect: (PhotosPickerItem) -> Void
+    let onRetry: () -> Void
 
     var body: some View {
         let preview = slot.image
-        let isLoading = slot.isLoading
+        let isLoading = slot.phase == .loading
         VStack(alignment: .leading, spacing: 8) {
             Text(label.title).font(.headline)
             PhotosPicker(selection: Binding(get: { slot.item }, set: { item in
@@ -43,10 +44,10 @@ struct PhotoCard: View {
                     .accessibilityLabel("写真\(label.title)を選びました")
                     .accessibilityIdentifier("selected.\(label.title)")
             }
-            if slot.failed, let item = slot.item {
+            if slot.phase == .failed {
                 Text(preview == nil ? "写真を読み込めませんでした。" : "差し替えに失敗しました。前の写真を表示しています。")
                     .font(.footnote)
-                Button("読み込みを再試行") { onSelect(item) }.font(.footnote)
+                Button("読み込みを再試行", action: onRetry).font(.footnote)
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)

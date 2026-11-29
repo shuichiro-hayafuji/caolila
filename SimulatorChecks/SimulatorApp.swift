@@ -3,11 +3,11 @@ import SwiftUI
 // This entry point belongs only to the simulator verification target.
 @main
 struct SimulatorApp: App {
-    @State private var model = ComparisonModel(comparator: SampleComparator())
+    @State private var store = ComparisonStore(comparator: SampleComparator(), loadPhoto: PhotoLoader.load)
 
     var body: some Scene {
         WindowGroup {
-            ComparisonView(model: model, comparisonNote: "操作確認用 • 明るさによるテスト判定")
+            ComparisonView(store: store, comparisonNote: "操作確認用 • 明るさによるテスト判定")
         }
     }
 }
