@@ -23,3 +23,7 @@ Xcodeで `PhotoWalkChoice` スキームを選び、Product → Test で回帰テ
 端末内モデルが実際に同じ写真を選ぶかは、対応iPhone上で2回の出力を見比べます。[写真の取り扱い・AIの判断方針・実機確認](Docs/Policies.md)
 
 開発時の変更先とテストの選び方は [AGENTS.md](AGENTS.md) にまとめています。
+
+## App Store 配信
+
+`Scripts/app-store check` でXcodeとSDKを確認します。製品ビルドの作成、検証、送信から審査提出までの手順は [App Storeで配信する](Docs/AppStore.md) にまとめています。

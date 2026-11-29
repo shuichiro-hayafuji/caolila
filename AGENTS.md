@@ -28,3 +28,5 @@ xcodebuild -project PhotoWalkChoice.xcodeproj -scheme PhotoWalkSimulator \
 ```
 
 検証結果は、製品版のビルド、シミュレータのUI、実機でのモデル推論を区別して記録する。初回公開時点ではiOS 26.5でUIテストを実行済み。iOS 27 SDKでの製品版フルビルドと実機での選択の一貫性は未確認。
+
+配信処理は [Scripts/app-store](Scripts/app-store)、署名・検証・公開手順は [Docs/AppStore.md](Docs/AppStore.md) を更新する。配信ツールの分岐は `bash Tests/app-store.sh` でAppleへの送信なしに検証できる。

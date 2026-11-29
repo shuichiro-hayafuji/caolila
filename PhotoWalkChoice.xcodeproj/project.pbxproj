@@ -11,6 +11,7 @@
 		232F2CB4BB9CF4619157DE69 /* OnDevicePhotoComparator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */; };
 		2A1293775B2853E67A9F98EF /* ComparisonStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */; };
 		3353A5B610F02BD46A218E6C /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoLoader.swift */; };
+		587A6CC8BA26E532A807FDEB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B60043640221E852B9CCB4AF /* Assets.xcassets */; };
 		5A83057065D11345486D0C61 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6ADC78E26EED34C252B20AC6 /* Foundation.framework */; };
 		6D6C8C1BDE95A094B0500DFB /* ComparisonState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1848A0A3F12E2ED2E8408122 /* ComparisonState.swift */; };
 		8336C0E9669287888F0B1914 /* PhotoLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C929E32CA2538636FD6F196A /* PhotoLoader.swift */; };
@@ -25,6 +26,7 @@
 		CA5CFD16F5EA35909F4DA3E7 /* PhotoCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A349B49330CDD3DB383F8053 /* PhotoCard.swift */; };
 		F298AA83FA611D5FA4C68471 /* ComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D94339B9A120422B08D20F5 /* ComparisonTests.swift */; };
 		F5753EF096A403DDAEB9982D /* ComparisonStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */; };
+		F6019877DD631919600F4375 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B60043640221E852B9CCB4AF /* Assets.xcassets */; };
 		FA519B530A4C8C1C023F21ED /* PhotoWalkChoiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */; };
 		FD5C622C1F14242ACE498CA8 /* PhotoComparing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4195BC30233F394B2540F560 /* PhotoComparing.swift */; };
 /* End PBXBuildFile section */
@@ -61,6 +63,7 @@
 		8F38B72BD791412497A05E74 /* SimulatorApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SimulatorApp.swift; sourceTree = "<group>"; };
 		A349B49330CDD3DB383F8053 /* PhotoCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoCard.swift; sourceTree = "<group>"; };
 		AB3DD001FF838B1DC90B66C0 /* ComparisonUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonUITests.swift; sourceTree = "<group>"; };
+		B60043640221E852B9CCB4AF /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComparisonStore.swift; sourceTree = "<group>"; };
 		C929E32CA2538636FD6F196A /* PhotoLoader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoLoader.swift; sourceTree = "<group>"; };
 		D9B818D8EA39F3FC514E5ACE /* PhotoWalkChoiceApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoWalkChoiceApp.swift; sourceTree = "<group>"; };
@@ -181,6 +184,15 @@
 			path = Comparison;
 			sourceTree = "<group>";
 		};
+		5C99CB3DDD4E02239B03C90E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B60043640221E852B9CCB4AF /* Assets.xcassets */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		7CE02F3C47B21866DA8CF2DD /* Docs */ = {
 			isa = PBXGroup;
 			children = (
@@ -220,6 +232,7 @@
 				1E38BEE764B6315744A06BF3 /* Core */,
 				4C1070834F9352D1F13DE22F /* Screens */,
 				3A5A28D9C7E15487B43DC107 /* Infrastructure */,
+				5C99CB3DDD4E02239B03C90E /* Resources */,
 			);
 			name = App;
 			path = App;
@@ -355,6 +368,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F6019877DD631919600F4375 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -362,6 +376,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				587A6CC8BA26E532A807FDEB /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -568,7 +583,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -592,7 +606,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -654,7 +667,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -697,7 +709,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;

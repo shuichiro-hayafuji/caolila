@@ -1,0 +1,95 @@
+#!/bin/bash
+# Use the production scheme and the account selected in Xcode.
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+project="$root/PhotoWalkChoice.xcodeproj"
+scheme=PhotoWalkChoice
+bundle_id=com.shuichirohayafuji.PhotoWalkChoice
+release_root="$root/.release"
+
+usage() {
+    cat <<'HELP'
+写真散歩の二択 — App Store 配信
+  Scripts/app-store check           Xcode と製品用 iOS SDK の確認
+  Scripts/app-store archive 番号    Release の署名付きアーカイブを作成
+  Scripts/app-store validate 番号   保存したアーカイブを Apple の配信検証にかける
+  Scripts/app-store upload 番号     同じアーカイブを App Store Connect に送信
+
+番号は例として 1 または 1.0.2。署名チームは製品ターゲットのTeam、
+または archive 実行時の TEAM_ID 環境変数で指定します。
+HELP
+}
+die() { echo "$*" >&2; exit 1; }
+
+check_sdk() {
+    local sdk major
+    xcodebuild -version
+    sdk=$(xcrun --sdk iphoneos --show-sdk-version) || die "iPhoneOS SDK を選択できません。Xcode の設定を確認してください。"
+    echo "iPhoneOS SDK $sdk"
+    major=${sdk%%.*}
+    [[ $major =~ ^[0-9]+$ && $major -ge 27 ]] || die "製品版には iOS 27 以降の SDK が必要です。DEVELOPER_DIR で対応する Xcode を指定できます。"
+}
+
+command=${1:-help}
+case "$command" in
+    help|-h|--help) usage; exit 0 ;;
+    check) [[ $# == 1 ]] || die "check に引数は不要です。"; check_sdk; exit 0 ;;
+    archive|validate|upload) [[ $# == 2 ]] || { usage >&2; exit 2; } ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+build=$2
+[[ $build =~ ^[1-9][0-9]{0,3}(\.[0-9]{1,2}){0,2}$ ]] || die "ビルド番号を確認してください（例 1、1.0.2）。"
+directory="$release_root/$build"
+archive="$directory/$scheme.xcarchive"
+
+verify_archive() {
+    local app_plist="$1/Products/Applications/$scheme.app/Info.plist"
+    [[ -f "$app_plist" ]] || die "製品アーカイブがありません。先に archive $build を実行してください。"
+    [[ $(/usr/bin/plutil -extract CFBundleIdentifier raw "$app_plist") == "$bundle_id" ]] || die "製品の Bundle ID が一致しません。"
+    [[ $(/usr/bin/plutil -extract CFBundleVersion raw "$app_plist") == "$build" ]] || die "アーカイブのビルド番号が一致しません。"
+    [[ $(/usr/bin/plutil -extract DTPlatformName raw "$app_plist") == iphoneos ]] || die "iPhone 実機用のアーカイブが必要です。"
+}
+
+check_sdk
+if [[ $command == archive ]]; then
+    mkdir -p "$directory"
+    lock="$directory/archiving"
+    mkdir "$lock" 2>/dev/null || die "このビルド番号の archive が進行中です。"
+    trap 'rmdir "$lock"' EXIT
+    [[ ! -e "$archive" ]] || die "ビルド $build は作成済みです。内容を変える場合は次の番号を使ってください。"
+    work=$(mktemp -d "$directory/archive.XXXXXX")
+    set -- -project "$project" -scheme "$scheme" -configuration Release -destination 'generic/platform=iOS' \
+        -archivePath "$work/$scheme.xcarchive" -derivedDataPath "$work/DerivedData" \
+        -allowProvisioningUpdates "CURRENT_PROJECT_VERSION=$build"
+    if [[ -n ${TEAM_ID:-} ]]; then
+        set -- "$@" "DEVELOPMENT_TEAM=$TEAM_ID"
+    fi
+    xcodebuild "$@" archive
+    verify_archive "$work/$scheme.xcarchive"
+    mv "$work/$scheme.xcarchive" "$archive"
+    echo "作成完了 $archive"
+    exit 0
+fi
+
+verify_archive "$archive"
+work=$(mktemp -d "$directory/$command.XXXXXX")
+options="$work/ExportOptions.plist"
+plutil -create xml1 "$options"
+if [[ $command == validate ]]; then
+    plutil -insert method -string validation "$options"
+else
+    plutil -insert method -string app-store-connect "$options"
+    plutil -insert destination -string upload "$options"
+fi
+plutil -insert manageAppVersionAndBuildNumber -bool NO "$options"
+plutil -insert signingStyle -string automatic "$options"
+xcodebuild -exportArchive -archivePath "$archive" -exportPath "$work/output" \
+    -exportOptionsPlist "$options" -allowProvisioningUpdates
+
+if [[ $command == upload ]]; then
+    echo "送信完了。App Store Connect でビルド $build の処理状況を確認してください。"
+else
+    echo "ビルド $build の配信検証が完了しました。"
+fi
