@@ -5,6 +5,7 @@ import SwiftUI
 enum ComparisonIntent {
     case changeMode(ComparisonState.Mode)
     case selectPhoto(PhotoLabel, PhotosPickerItem)
+    case selectRetake(PhotosPickerItem)
     case retryPhoto(PhotoLabel)
     case editShootingIntent(String)
     case swapPhotos
@@ -40,6 +41,11 @@ final class ComparisonStore {
             current.phase = .idle
         case let .selectPhoto(label, item):
             select(item, for: label)
+        case let .selectRetake(item):
+            guard current.mode == .feedback, current.feedback != nil else { return }
+            current.mode = .comparison
+            current.photoB = PhotoSlotState()
+            select(item, for: .B)
         case let .retryPhoto(label):
             guard current[label].phase == .failed, let item = current[label].item else { return }
             select(item, for: label)

@@ -20,7 +20,7 @@ final class ComparisonUITests: XCTestCase {
         XCTAssertTrue(comparisonDescription.exists)
     }
 
-    func testOnePhotoReturnsShootingAdvice() {
+    func testShootingAdviceCanLeadToRetakeComparison() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
@@ -35,6 +35,28 @@ final class ComparisonUITests: XCTestCase {
         feedback.tap()
         XCTAssertTrue(app.staticTexts["写真から伝わること"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["次の一枚で試すこと"].exists)
+
+        let retake = app.buttons["撮り直した写真と比べる"]
+        XCTAssertTrue(retake.exists)
+        if !retake.isHittable { app.swipeUp() }
+        retake.tap()
+        let cancel = app.buttons["Cancel"].firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 8))
+        cancel.tap()
+        XCTAssertTrue(retake.waitForExistence(timeout: 6))
+        XCTAssertTrue(app.staticTexts["次の一枚で試すこと"].exists)
+
+        retake.tap()
+        selectPickerThumbnail(in: app, index: 1)
+        XCTAssertTrue(app.buttons["写真Bを差し替える"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["写真Aを差し替える"].exists)
+        XCTAssertEqual(intent.value as? String, "Quiet")
+        let compare = app.buttons["比べる"]
+        XCTAssertTrue(compare.isEnabled)
+        compare.tap()
+        let result = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "selected.")).firstMatch
+        XCTAssertTrue(result.waitForExistence(timeout: 10))
     }
 
     func testSelectCompareAndSwap() {
@@ -89,6 +111,11 @@ final class ComparisonUITests: XCTestCase {
 
     private func pickPhoto(in app: XCUIApplication, slot: String, index: Int) {
         app.buttons["写真\(slot)を選ぶ"].tap()
+        selectPickerThumbnail(in: app, index: index)
+        XCTAssertTrue(app.buttons["写真\(slot)を差し替える"].waitForExistence(timeout: 10))
+    }
+
+    private func selectPickerThumbnail(in app: XCUIApplication, index: Int) {
         let photo = app.images.matching(identifier: "PXGGridLayout-Info").element(boundBy: index)
         XCTAssertTrue(photo.waitForExistence(timeout: 10), "写真ライブラリにテスト用の写真を2枚用意してください。")
         // PhotosPicker exposes the thumbnail from a remote view without an XCTest hit point.
@@ -96,6 +123,5 @@ final class ComparisonUITests: XCTestCase {
         XCTAssertTrue(app.frame.contains(CGPoint(x: thumbnail.midX, y: thumbnail.midY)))
         app.coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: thumbnail.midX, dy: thumbnail.midY)).tap()
-        XCTAssertTrue(app.buttons["写真\(slot)を差し替える"].waitForExistence(timeout: 10))
     }
 }

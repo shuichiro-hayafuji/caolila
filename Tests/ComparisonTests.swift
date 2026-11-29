@@ -157,4 +157,39 @@ struct ComparisonTests {
         #expect(store.state.photoA.image === photo)
         #expect(store.state.shootingIntent == "  静けさ  ")
     }
+
+    @Test func retakeReplacesAnEarlierSecondPhotoAndKeepsTheOriginalAndIntent() async throws {
+        let original = try image(width: 4)
+        let earlier = try image(width: 2)
+        let retake = try image(width: 6)
+        let originalItem = PhotosPickerItem(itemIdentifier: "original")
+        let earlierItem = PhotosPickerItem(itemIdentifier: "earlier")
+        let retakeItem = PhotosPickerItem(itemIdentifier: "retake")
+        let store = ComparisonStore(comparator: WidthComparator()) { item in
+            if item == originalItem { return original }
+            return item == earlierItem ? earlier : retake
+        }
+        store.send(.changeMode(.comparison))
+        store.send(.selectPhoto(.A, originalItem))
+        store.send(.selectPhoto(.B, earlierItem))
+        try await waitUntil { store.state.canSwap }
+        store.send(.changeMode(.feedback))
+        store.send(.editShootingIntent("静けさ"))
+        store.send(.analyze)
+        try await waitUntil { store.state.feedback != nil }
+
+        store.send(.selectRetake(retakeItem))
+
+        #expect(store.state.mode == .comparison)
+        #expect(store.state.photoA.image === original)
+        #expect(store.state.shootingIntent == "静けさ")
+        #expect(store.state.feedback == nil)
+        #expect(store.state.photoB.image == nil)
+        #expect(!store.state.canAnalyze)
+        try await waitUntil { store.state.canAnalyze }
+        #expect(store.state.photoB.image === retake)
+        store.send(.analyze)
+        try await waitUntil { store.state.result != nil }
+        #expect(store.state.result?.selected == .B)
+    }
 }

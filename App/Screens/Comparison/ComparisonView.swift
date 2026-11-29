@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 import WebKit
 
@@ -19,6 +20,7 @@ struct ComparisonView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
+                        .id("comparisonInputs")
                         HStack(alignment: .top, spacing: 12) {
                             card(.A)
                             if state.mode == .comparison { card(.B) }
@@ -41,6 +43,7 @@ struct ComparisonView: View {
                             VStack(alignment: .leading, spacing: 16) {
                                 feedbackSection("写真から伝わること", feedback.observation)
                                 feedbackSection("次の一枚で試すこと", feedback.suggestion)
+                                retakePicker
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding()
@@ -58,6 +61,9 @@ struct ComparisonView: View {
                     if hasFeedback {
                         withAnimation { scroll.scrollTo("photoFeedback", anchor: .top) }
                     }
+                }
+                .onChange(of: state.mode) {
+                    scroll.scrollTo("comparisonInputs", anchor: .top)
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -122,6 +128,18 @@ struct ComparisonView: View {
             Text(title).font(.headline).accessibilityAddTraits(.isHeader)
             Text(body)
         }
+    }
+
+    private var retakePicker: some View {
+        PhotosPicker(selection: Binding<PhotosPickerItem?>(
+            get: { nil },
+            set: { item in
+                if let item { store.send(.selectRetake(item)) }
+            }
+        ), matching: .images) {
+            Label("撮り直した写真と比べる", systemImage: "photo.on.rectangle")
+        }
+        .buttonStyle(.bordered)
     }
 
     private var intentField: some View {
