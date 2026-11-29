@@ -9,11 +9,38 @@ struct OnDevicePhotoComparator: PhotoComparing {
         case .unavailable(.deviceNotEligible):
             return "このiPhoneはApple Intelligenceに対応していません。"
         case .unavailable(.appleIntelligenceNotEnabled):
-            return "「設定」でApple Intelligenceをオンにすると比較できます。"
+            return "「設定」でApple Intelligenceをオンにすると写真を分析できます。"
         case .unavailable(.modelNotReady):
-            return "端末内モデルを準備中です。準備が完了すると比較できます。"
+            return "端末内モデルを準備中です。準備が完了すると写真を分析できます。"
         default:
             return "現在、このiPhoneで端末内モデルを利用できません。"
+        }
+    }
+
+    func critique(_ photo: CGImage, _ intent: String) async throws -> PhotoFeedback {
+        let session = LanguageModelSession(model: SystemLanguageModel.default, instructions: """
+            あなたは撮影者の意図に沿って写真を講評する。回答は自然で簡潔な日本語にする。
+            まず画像で実際に見える特徴を一つ挙げ、その特徴が意図した印象にどう働いているかを説明する。
+            次に、意図を強めるために次の一枚で試せる具体的な操作を一つ提案し、どう印象が変わるかを説明する。
+            構図、立ち位置、カメラの高さ、光の向きなどから、画像に根拠のある操作を選ぶ。
+            すでに意図が伝わる場合は、強みを認めたうえで試せる小さな変化を提案する。
+            画像で確認できない場所、時刻、撮影設定、画面外の状況を断定しない。点数はつけない。
+            """)
+        do {
+            let response = try await session.respond(
+                generating: GeneratedFeedback.self,
+                options: GenerationOptions(samplingMode: .greedy)
+            ) {
+                "撮影者の意図：\(intent)"
+                Attachment(photo).label("講評する写真")
+            }
+            return PhotoFeedback(observation: response.content.observation, suggestion: response.content.suggestion)
+        } catch LanguageModelError.contextSizeExceeded(_) {
+            throw ComparisonFailure.inputTooLarge
+        } catch LanguageModelError.refusal(_), LanguageModelError.guardrailViolation(_) {
+            throw ComparisonFailure.refused
+        } catch LanguageModelError.rateLimited(_) {
+            throw ComparisonFailure.rateLimited
         }
     }
 
@@ -59,4 +86,13 @@ private struct GeneratedComparison {
 
     @Guide(description: "この理由に基づいて選んだ写真のラベル")
     var selected: GeneratedLabel
+}
+
+@Generable
+private struct GeneratedFeedback {
+    @Guide(description: "写真に実際に見える特徴を一つ示し、それが撮影意図にどう働くかを日本語の短い1〜2文で説明する。")
+    var observation: String
+
+    @Guide(description: "観察した特徴を踏まえ、次に試せる撮影時の具体的な操作を一つと、その効果を日本語の短い1〜2文で示す。")
+    var suggestion: String
 }

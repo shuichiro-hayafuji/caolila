@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C2E48428BB61961668C43507 /* privacy.html in Resources */ = {isa = PBXBuildFile; fileRef = 86AB75990D74B72C17110E75 /* privacy.html */; };
+		129D1DF42CE7C40D4CA3B920 /* privacy.html in Resources */ = {isa = PBXBuildFile; fileRef = 86AB75990D74B72C17110E75 /* privacy.html */; };
 		1E8E76DA5F8D6445C9861942 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EDA45F31F39619AB90D347 /* ComparisonView.swift */; };
 		232F2CB4BB9CF4619157DE69 /* OnDevicePhotoComparator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B0A86EE492FC33F50FA335 /* OnDevicePhotoComparator.swift */; };
 		2A1293775B2853E67A9F98EF /* ComparisonStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE79DCD62D3BA4E878F31D41 /* ComparisonStore.swift */; };
@@ -70,6 +72,7 @@
 		D9E52713DF229EC662D16D07 /* PhotoWalkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoWalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E39CFDA781AE6211B6567C90 /* PhotoWalkChoice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoWalkChoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1F6CF94CB2234E630D8891A /* Policies.md */ = {isa = PBXFileReference; includeInIndex = 1; path = Policies.md; sourceTree = "<group>"; };
+		86AB75990D74B72C17110E75 /* privacy.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = privacy.html; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -188,6 +191,7 @@
 			isa = PBXGroup;
 			children = (
 				B60043640221E852B9CCB4AF /* Assets.xcassets */,
+				86AB75990D74B72C17110E75 /* privacy.html */,
 			);
 			name = Resources;
 			path = Resources;
@@ -369,6 +373,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F6019877DD631919600F4375 /* Assets.xcassets in Resources */,
+				129D1DF42CE7C40D4CA3B920 /* privacy.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,6 +382,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				587A6CC8BA26E532A807FDEB /* Assets.xcassets in Resources */,
+				C2E48428BB61961668C43507 /* privacy.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

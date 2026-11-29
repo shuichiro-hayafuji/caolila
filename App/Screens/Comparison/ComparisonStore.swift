@@ -3,11 +3,12 @@ import PhotosUI
 import SwiftUI
 
 enum ComparisonIntent {
+    case changeMode(ComparisonState.Mode)
     case selectPhoto(PhotoLabel, PhotosPickerItem)
     case retryPhoto(PhotoLabel)
     case editShootingIntent(String)
     case swapPhotos
-    case compare
+    case analyze
 }
 
 @MainActor
@@ -31,8 +32,12 @@ final class ComparisonStore {
     }
 
     func send(_ intent: ComparisonIntent) {
-        guard !current.isComparing else { return }
+        guard !current.isAnalyzing else { return }
         switch intent {
+        case let .changeMode(mode):
+            guard mode != current.mode else { return }
+            current.mode = mode
+            current.phase = .idle
         case let .selectPhoto(label, item):
             select(item, for: label)
         case let .retryPhoto(label):
@@ -46,8 +51,8 @@ final class ComparisonStore {
             guard current.canSwap else { return }
             (current.photoA, current.photoB) = (current.photoB, current.photoA)
             current.phase = .idle
-        case .compare:
-            startComparison()
+        case .analyze:
+            startAnalysis()
         }
     }
 
@@ -70,22 +75,32 @@ final class ComparisonStore {
         }
     }
 
-    private func startComparison() {
+    private func startAnalysis() {
         let input = state
-        guard input.canCompare, let a = input.photoA.image, let b = input.photoB.image else { return }
-        current.phase = .comparing
+        guard input.canAnalyze, let a = input.photoA.image else { return }
+        let failureMessage = input.mode == .feedback
+            ? "アドバイスを取得できませんでした。もう一度お試しください。"
+            : "比較できませんでした。もう一度「比べる」を押してください。"
+        current.phase = .analyzing
         Task {
             do {
-                let response = try await comparator.compare(a, b, input.trimmedIntent)
-                if response.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    current.phase = .failed("理由を取得できませんでした。もう一度「比べる」を押してください。")
+                if input.mode == .feedback {
+                    let feedback = try await comparator.critique(a, input.trimmedIntent)
+                    let hasContent = [feedback.observation, feedback.suggestion].allSatisfy {
+                        !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    }
+                    current.phase = hasContent ? .feedback(feedback) : .failed(failureMessage)
+                } else if let b = input.photoB.image {
+                    let result = try await comparator.compare(a, b, input.trimmedIntent)
+                    current.phase = result.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? .failed(failureMessage) : .finished(result)
                 } else {
-                    current.phase = .finished(response)
+                    current.phase = .failed(failureMessage)
                 }
             } catch let failure as ComparisonFailure {
                 current.phase = .failed(failure.message)
             } catch {
-                current.phase = .failed("比較できませんでした。もう一度「比べる」を押してください。")
+                current.phase = .failed(failureMessage)
             }
         }
     }

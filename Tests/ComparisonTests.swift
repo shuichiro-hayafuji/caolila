@@ -9,6 +9,10 @@ struct ComparisonTests {
     private struct WidthComparator: PhotoComparing {
         let availabilityMessage: String? = nil
 
+        func critique(_ photo: CGImage, _ intent: String) async throws -> PhotoFeedback {
+            .init(observation: "横幅は\(photo.width)。", suggestion: intent)
+        }
+
         func compare(_ a: CGImage, _ b: CGImage, _ intent: String) async throws -> PhotoWalkChoice.ComparisonResult {
             .init(reason: "横幅の広い写真を選びました。", selected: a.width > b.width ? .A : .B)
         }
@@ -35,13 +39,14 @@ struct ComparisonTests {
         let store = ComparisonStore(comparator: WidthComparator()) { item in
             item == wideItem ? wide : narrow
         }
+        store.send(.changeMode(.comparison))
         store.send(.selectPhoto(.A, wideItem))
         store.send(.selectPhoto(.B, PhotosPickerItem(itemIdentifier: "narrow")))
         try await waitUntil { store.state.canSwap }
-        #expect(!store.state.canCompare)
+        #expect(!store.state.canAnalyze)
         store.send(.editShootingIntent("横の広がり"))
-        store.send(.compare)
-        #expect(store.state.isComparing)
+        store.send(.analyze)
+        #expect(store.state.isAnalyzing)
         store.send(.swapPhotos)
         store.send(.editShootingIntent("変更"))
         #expect(store.state.photoA.image === wide)
@@ -52,12 +57,12 @@ struct ComparisonTests {
         #expect(store.state.result == nil)
         #expect(store.state.shootingIntent == "横の広がり")
         #expect(store.state.photoA.image === narrow && store.state.photoB.image === wide)
-        store.send(.compare)
+        store.send(.analyze)
         try await waitUntil { store.state.result != nil }
         #expect(store.state.result?.selected == .B)
         store.send(.editShootingIntent("  "))
         #expect(store.state.result == nil)
-        #expect(!store.state.canCompare)
+        #expect(!store.state.canAnalyze)
     }
 
     private actor FailOnce {
@@ -96,6 +101,10 @@ struct ComparisonTests {
         nonisolated let availabilityMessage: String? = nil
         private(set) var calls = 0
 
+        func critique(_ photo: CGImage, _ intent: String) async throws -> PhotoFeedback {
+            throw ComparisonFailure.refused
+        }
+
         func compare(_ a: CGImage, _ b: CGImage, _ intent: String) async throws -> PhotoWalkChoice.ComparisonResult {
             calls += 1
             if calls == 1 { throw ComparisonFailure.rateLimited }
@@ -107,20 +116,45 @@ struct ComparisonTests {
         let image = try image(width: 2)
         let comparator = RetryComparator()
         let store = ComparisonStore(comparator: comparator) { _ in image }
+        store.send(.changeMode(.comparison))
         store.send(.selectPhoto(.A, PhotosPickerItem(itemIdentifier: "a")))
         store.send(.selectPhoto(.B, PhotosPickerItem(itemIdentifier: "b")))
         store.send(.editShootingIntent("  静けさ  "))
-        try await waitUntil { store.state.canCompare }
-        store.send(.compare)
-        store.send(.compare)
+        try await waitUntil { store.state.canAnalyze }
+        store.send(.analyze)
+        store.send(.analyze)
         try await waitUntil { store.state.message != nil }
         #expect(await comparator.calls == 1)
         #expect(store.state.message == ComparisonFailure.rateLimited.message)
         #expect(store.state.shootingIntent == "  静けさ  ")
-        #expect(store.state.canCompare)
-        store.send(.compare)
+        #expect(store.state.canAnalyze)
+        store.send(.analyze)
         try await waitUntil { store.state.result != nil }
         #expect(store.state.result?.reason == "静けさ")
         #expect(store.state.message == nil)
+    }
+
+    @Test func onePhotoAndAnIntentProduceFeedback() async throws {
+        let photo = try image(width: 4)
+        let store = ComparisonStore(comparator: WidthComparator()) { _ in photo }
+
+        #expect(store.state.mode == .feedback)
+        store.send(.selectPhoto(.A, PhotosPickerItem(itemIdentifier: "photo")))
+        try await waitUntil { store.state.photoA.phase == .ready }
+        #expect(!store.state.canAnalyze)
+        store.send(.editShootingIntent("  静けさ  "))
+        #expect(store.state.canAnalyze)
+        store.send(.analyze)
+        store.send(.changeMode(.comparison))
+        #expect(store.state.mode == .feedback)
+        try await waitUntil { store.state.feedback != nil }
+        #expect(store.state.feedback?.observation == "横幅は4。")
+        #expect(store.state.feedback?.suggestion == "静けさ")
+
+        store.send(.changeMode(.comparison))
+        #expect(store.state.feedback == nil)
+        #expect(!store.state.canAnalyze)
+        #expect(store.state.photoA.image === photo)
+        #expect(store.state.shootingIntent == "  静けさ  ")
     }
 }

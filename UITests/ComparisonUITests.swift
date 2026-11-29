@@ -2,10 +2,46 @@ import XCTest
 
 @MainActor
 final class ComparisonUITests: XCTestCase {
+    func testModeDescriptionsAndPrivacyPolicy() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+
+        let adviceDescription = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "次の一枚で試せる撮り方")).firstMatch
+        XCTAssertTrue(adviceDescription.exists)
+        app.buttons["2枚を比べる"].tap()
+        let comparisonDescription = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "意図に合う一枚と理由")).firstMatch
+        XCTAssertTrue(comparisonDescription.exists)
+
+        app.buttons["プライバシーポリシー"].tap()
+        let policyTitle = app.webViews.staticTexts["写真散歩のプライバシーポリシー"]
+        XCTAssertTrue(policyTitle.waitForExistence(timeout: 10))
+        app.buttons["閉じる"].tap()
+        XCTAssertTrue(comparisonDescription.exists)
+    }
+
+    func testOnePhotoReturnsShootingAdvice() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        let feedback = app.buttons["アドバイスを見る"]
+        XCTAssertFalse(feedback.isEnabled)
+        pickPhoto(in: app, slot: "", index: 0)
+        XCTAssertFalse(feedback.isEnabled)
+        let intent = app.textFields["shootingIntent"]
+        intent.tap()
+        intent.typeText("Quiet\n")
+        XCTAssertTrue(feedback.isEnabled)
+        feedback.tap()
+        XCTAssertTrue(app.staticTexts["写真から伝わること"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["次の一枚で試すこと"].exists)
+    }
+
     func testSelectCompareAndSwap() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
+        app.buttons["2枚を比べる"].tap()
         let compare = app.buttons["比べる"]
         XCTAssertFalse(compare.isEnabled)
         pickPhoto(in: app, slot: "A", index: 0)
@@ -38,6 +74,7 @@ final class ComparisonUITests: XCTestCase {
     func testCancellingPickerPreservesIntentAndEmptySlot() {
         let app = XCUIApplication()
         app.launch()
+        app.buttons["2枚を比べる"].tap()
         let intent = app.textFields["shootingIntent"]
         intent.tap()
         intent.typeText("Quiet\n")
