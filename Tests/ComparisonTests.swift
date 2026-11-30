@@ -165,9 +165,12 @@ struct ComparisonTests {
         let originalItem = PhotosPickerItem(itemIdentifier: "original")
         let earlierItem = PhotosPickerItem(itemIdentifier: "earlier")
         let retakeItem = PhotosPickerItem(itemIdentifier: "retake")
+        let failOnce = FailOnce()
         let store = ComparisonStore(comparator: WidthComparator()) { item in
             if item == originalItem { return original }
-            return item == earlierItem ? earlier : retake
+            if item == earlierItem { return earlier }
+            try await failOnce.check()
+            return retake
         }
         store.send(.changeMode(.comparison))
         store.send(.selectPhoto(.A, originalItem))
@@ -186,10 +189,30 @@ struct ComparisonTests {
         #expect(store.state.feedback == nil)
         #expect(store.state.photoB.image == nil)
         #expect(!store.state.canAnalyze)
-        try await waitUntil { store.state.canAnalyze }
+        try await waitUntil { store.state.photoB.phase == .failed }
+        #expect(store.state.result == nil)
+        store.send(.retryPhoto(.B))
+        try await waitUntil { store.state.result != nil }
         #expect(store.state.photoB.image === retake)
+        #expect(store.state.result?.selected == .B)
+    }
+
+    @Test func editingIntentWhileRetakeLoadsRequiresManualComparison() async throws {
+        let photo = try image(width: 4)
+        let store = ComparisonStore(comparator: WidthComparator()) { _ in photo }
+        store.send(.selectPhoto(.A, PhotosPickerItem(itemIdentifier: "original")))
+        try await waitUntil { store.state.photoA.phase == .ready }
+        store.send(.editShootingIntent("静けさ"))
+        store.send(.analyze)
+        try await waitUntil { store.state.feedback != nil }
+
+        store.send(.selectRetake(PhotosPickerItem(itemIdentifier: "retake")))
+        store.send(.editShootingIntent("奥行き"))
+
+        try await waitUntil { store.state.canAnalyze }
+        #expect(store.state.result == nil)
+        #expect(store.state.shootingIntent == "奥行き")
         store.send(.analyze)
         try await waitUntil { store.state.result != nil }
-        #expect(store.state.result?.selected == .B)
     }
 }

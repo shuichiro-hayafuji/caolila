@@ -51,7 +51,7 @@ struct ComparisonView: View {
                             .id("photoFeedback")
                         }
 
-                        if let message = state.message {
+                        if state.unavailableMessage == nil, let message = state.message {
                             Text(message).foregroundStyle(.secondary)
                         }
                     }
@@ -186,6 +186,10 @@ struct ComparisonView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .disabled(!state.canAnalyze)
+
+            if let unavailableMessage = state.unavailableMessage {
+                Text(unavailableMessage).font(.footnote).foregroundStyle(.secondary)
+            }
 
             if let comparisonNote {
                 Text(comparisonNote).font(.footnote).foregroundStyle(.secondary)

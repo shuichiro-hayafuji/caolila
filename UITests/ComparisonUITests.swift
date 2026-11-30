@@ -45,15 +45,14 @@ final class ComparisonUITests: XCTestCase {
         cancel.tap()
         XCTAssertTrue(retake.waitForExistence(timeout: 6))
         XCTAssertTrue(app.staticTexts["次の一枚で試すこと"].exists)
+        XCTAssertTrue(feedback.exists)
+        XCTAssertFalse(app.buttons["比べる"].exists)
 
         retake.tap()
         selectPickerThumbnail(in: app, index: 1)
         XCTAssertTrue(app.buttons["写真Bを差し替える"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["写真Aを差し替える"].exists)
         XCTAssertEqual(intent.value as? String, "Quiet")
-        let compare = app.buttons["比べる"]
-        XCTAssertTrue(compare.isEnabled)
-        compare.tap()
         let result = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "selected.")).firstMatch
         XCTAssertTrue(result.waitForExistence(timeout: 10))

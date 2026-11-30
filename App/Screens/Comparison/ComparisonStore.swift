@@ -19,6 +19,7 @@ final class ComparisonStore {
     private let comparator: any PhotoComparing
     private let loadPhoto: (PhotosPickerItem) async throws -> CGImage
     @ObservationIgnored private var loads: [PhotoLabel: Task<Void, Never>] = [:]
+    @ObservationIgnored private var autoCompareRetake = false
 
     init(comparator: any PhotoComparing, loadPhoto: @escaping (PhotosPickerItem) async throws -> CGImage) {
         self.comparator = comparator
@@ -37,12 +38,15 @@ final class ComparisonStore {
         switch intent {
         case let .changeMode(mode):
             guard mode != current.mode else { return }
+            autoCompareRetake = false
             current.mode = mode
             current.phase = .idle
         case let .selectPhoto(label, item):
+            autoCompareRetake = false
             select(item, for: label)
         case let .selectRetake(item):
             guard current.mode == .feedback, current.feedback != nil else { return }
+            autoCompareRetake = true
             current.mode = .comparison
             current.photoB = PhotoSlotState()
             select(item, for: .B)
@@ -51,6 +55,7 @@ final class ComparisonStore {
             select(item, for: label)
         case let .editShootingIntent(text):
             guard text != current.shootingIntent else { return }
+            autoCompareRetake = false
             current.shootingIntent = text
             current.phase = .idle
         case .swapPhotos:
@@ -78,6 +83,10 @@ final class ComparisonStore {
                 current[label].phase = .failed
             }
             loads[label] = nil
+            if label == .B, autoCompareRetake, current.photoB.phase == .ready {
+                autoCompareRetake = false
+                startAnalysis()
+            }
         }
     }
 
