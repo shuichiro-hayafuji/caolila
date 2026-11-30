@@ -3,11 +3,13 @@ import PhotosUI
 import SwiftUI
 
 enum ComparisonIntent {
+    case changeMode(ComparisonState.Mode)
     case selectPhoto(PhotoLabel, PhotosPickerItem)
+    case selectRetake(PhotosPickerItem)
     case retryPhoto(PhotoLabel)
     case editShootingIntent(String)
     case swapPhotos
-    case compare
+    case analyze
 }
 
 @MainActor
@@ -17,6 +19,7 @@ final class ComparisonStore {
     private let comparator: any PhotoComparing
     private let loadPhoto: (PhotosPickerItem) async throws -> CGImage
     @ObservationIgnored private var loads: [PhotoLabel: Task<Void, Never>] = [:]
+    @ObservationIgnored private var autoCompareRetake = false
 
     init(comparator: any PhotoComparing, loadPhoto: @escaping (PhotosPickerItem) async throws -> CGImage) {
         self.comparator = comparator
@@ -31,23 +34,36 @@ final class ComparisonStore {
     }
 
     func send(_ intent: ComparisonIntent) {
-        guard !current.isComparing else { return }
+        guard !current.isAnalyzing else { return }
         switch intent {
+        case let .changeMode(mode):
+            guard mode != current.mode else { return }
+            autoCompareRetake = false
+            current.mode = mode
+            current.phase = .idle
         case let .selectPhoto(label, item):
+            autoCompareRetake = false
             select(item, for: label)
+        case let .selectRetake(item):
+            guard current.mode == .feedback, current.feedback != nil else { return }
+            autoCompareRetake = true
+            current.mode = .comparison
+            current.photoB = PhotoSlotState()
+            select(item, for: .B)
         case let .retryPhoto(label):
             guard current[label].phase == .failed, let item = current[label].item else { return }
             select(item, for: label)
         case let .editShootingIntent(text):
             guard text != current.shootingIntent else { return }
+            autoCompareRetake = false
             current.shootingIntent = text
             current.phase = .idle
         case .swapPhotos:
             guard current.canSwap else { return }
             (current.photoA, current.photoB) = (current.photoB, current.photoA)
             current.phase = .idle
-        case .compare:
-            startComparison()
+        case .analyze:
+            startAnalysis()
         }
     }
 
@@ -67,25 +83,39 @@ final class ComparisonStore {
                 current[label].phase = .failed
             }
             loads[label] = nil
+            if label == .B, autoCompareRetake, current.photoB.phase == .ready {
+                autoCompareRetake = false
+                startAnalysis()
+            }
         }
     }
 
-    private func startComparison() {
+    private func startAnalysis() {
         let input = state
-        guard input.canCompare, let a = input.photoA.image, let b = input.photoB.image else { return }
-        current.phase = .comparing
+        guard input.canAnalyze, let a = input.photoA.image else { return }
+        let failureMessage = input.mode == .feedback
+            ? "アドバイスを取得できませんでした。もう一度お試しください。"
+            : "比較できませんでした。もう一度「比べる」を押してください。"
+        current.phase = .analyzing
         Task {
             do {
-                let response = try await comparator.compare(a, b, input.trimmedIntent)
-                if response.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    current.phase = .failed("理由を取得できませんでした。もう一度「比べる」を押してください。")
+                if input.mode == .feedback {
+                    let feedback = try await comparator.critique(a, input.trimmedIntent)
+                    let hasContent = [feedback.observation, feedback.suggestion].allSatisfy {
+                        !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    }
+                    current.phase = hasContent ? .feedback(feedback) : .failed(failureMessage)
+                } else if let b = input.photoB.image {
+                    let result = try await comparator.compare(a, b, input.trimmedIntent)
+                    current.phase = result.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        ? .failed(failureMessage) : .finished(result)
                 } else {
-                    current.phase = .finished(response)
+                    current.phase = .failed(failureMessage)
                 }
             } catch let failure as ComparisonFailure {
                 current.phase = .failed(failure.message)
             } catch {
-                current.phase = .failed("比較できませんでした。もう一度「比べる」を押してください。")
+                current.phase = .failed(failureMessage)
             }
         }
     }

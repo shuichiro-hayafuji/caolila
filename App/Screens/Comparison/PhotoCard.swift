@@ -2,7 +2,7 @@ import PhotosUI
 import SwiftUI
 
 struct PhotoCard: View {
-    let label: PhotoLabel
+    let label: PhotoLabel?
     let slot: PhotoSlotState
     let selected: Bool
     let onSelect: (PhotosPickerItem) -> Void
@@ -12,7 +12,9 @@ struct PhotoCard: View {
         let preview = slot.image
         let isLoading = slot.phase == .loading
         VStack(alignment: .leading, spacing: 8) {
-            Text(label.title).font(.headline)
+            if let label {
+                Text(label.title).font(.headline)
+            }
             PhotosPicker(selection: Binding(get: { slot.item }, set: { item in
                 if let item { onSelect(item) }
             }), matching: .images) {
@@ -32,12 +34,12 @@ struct PhotoCard: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .frame(height: 180)
+                .frame(height: label == nil ? 280 : 180)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("写真\(label.title)を\(slot.image == nil ? "選ぶ" : "差し替える")")
-            if selected {
+            .accessibilityLabel("写真\(label?.title ?? "")を\(slot.image == nil ? "選ぶ" : "差し替える")")
+            if selected, let label {
                 Label("こちらを選びました", systemImage: "checkmark.circle.fill")
                     .font(.subheadline.bold()).foregroundStyle(.tint)
                     .accessibilityElement(children: .ignore)

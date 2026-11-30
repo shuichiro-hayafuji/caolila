@@ -7,13 +7,21 @@ struct SimulatorApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ComparisonView(store: store, comparisonNote: "操作確認用 • 明るさによるテスト判定")
+            ComparisonView(store: store, comparisonNote: "操作確認用 • テストサービスの結果")
         }
     }
 }
 
 private struct SampleComparator: PhotoComparing {
     var availabilityMessage: String? { nil }
+
+    func critique(_ photo: CGImage, _ intent: String) async throws -> PhotoFeedback {
+        try await Task.sleep(for: .milliseconds(700))
+        return .init(
+            observation: "「\(intent)」に対して、主役の周りに余白があると視線が落ち着きます。",
+            suggestion: "試しに一歩引いて、主役の周りを少し広く写してみてください。"
+        )
+    }
 
     func compare(_ a: CGImage, _ b: CGImage, _ intent: String) async throws -> ComparisonResult {
         try await Task.sleep(for: .milliseconds(700))

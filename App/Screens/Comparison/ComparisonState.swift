@@ -10,12 +10,19 @@ struct PhotoSlotState {
 }
 
 struct ComparisonState {
+    enum Mode: String, CaseIterable {
+        case feedback = "1枚にアドバイス"
+        case comparison = "2枚を比べる"
+    }
+
     enum Phase {
-        case idle, comparing
+        case idle, analyzing
         case finished(ComparisonResult)
+        case feedback(PhotoFeedback)
         case failed(String)
     }
 
+    var mode = Mode.feedback
     var photoA = PhotoSlotState()
     var photoB = PhotoSlotState()
     var shootingIntent = ""
@@ -37,18 +44,29 @@ struct ComparisonState {
         return nil
     }
 
+    var feedback: PhotoFeedback? {
+        if case .feedback(let feedback) = phase { return feedback }
+        return nil
+    }
+
     var message: String? {
         if let unavailableMessage { return unavailableMessage }
         if case .failed(let message) = phase { return message }
         return nil
     }
 
-    var isComparing: Bool {
-        if case .comparing = phase { return true }
+    var isAnalyzing: Bool {
+        if case .analyzing = phase { return true }
         return false
     }
 
     var trimmedIntent: String { shootingIntent.trimmingCharacters(in: .whitespacesAndNewlines) }
-    var canSwap: Bool { photoA.phase == .ready && photoB.phase == .ready && !isComparing }
-    var canCompare: Bool { canSwap && !trimmedIntent.isEmpty && unavailableMessage == nil }
+    var canSwap: Bool {
+        mode == .comparison && photoA.phase == .ready && photoB.phase == .ready && !isAnalyzing
+    }
+
+    var canAnalyze: Bool {
+        guard !trimmedIntent.isEmpty, unavailableMessage == nil, !isAnalyzing else { return false }
+        return mode == .feedback ? photoA.phase == .ready : canSwap
+    }
 }

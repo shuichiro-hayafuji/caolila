@@ -9,3 +9,8 @@ struct ComparisonResult {
     let reason: String
     let selected: PhotoLabel
 }
+
+struct PhotoFeedback {
+    let observation: String
+    let suggestion: String
+}

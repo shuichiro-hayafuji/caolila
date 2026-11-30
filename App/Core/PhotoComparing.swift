@@ -3,6 +3,7 @@ import CoreGraphics
 protocol PhotoComparing {
     var availabilityMessage: String? { get }
     func compare(_ a: CGImage, _ b: CGImage, _ intent: String) async throws -> ComparisonResult
+    func critique(_ photo: CGImage, _ intent: String) async throws -> PhotoFeedback
 }
 
 enum ComparisonFailure: Error {
